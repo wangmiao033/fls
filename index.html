@@ -3,162 +3,140 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>福利社</title>
+    <meta
+      name="description"
+      content="Playbox 是一个面向 AI 应用、自动化工具和轻量数字产品的技术开发工作室。"
+    />
+    <meta property="og:title" content="Playbox | AI 技术开发" />
+    <meta
+      property="og:description"
+      content="AI 应用开发、自动化工作流、轻量产品原型和内部工具搭建。"
+    />
+    <meta property="og:url" content="https://www.playbox.dpdns.org" />
+    <title>Playbox | AI 技术开发</title>
+    <link rel="canonical" href="https://www.playbox.dpdns.org" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="站点导航">
-        <a class="brand" href="#top" aria-label="福利社首页">
-          <span class="brand-mark">福</span>
-          <span>
-            <strong>福利社</strong>
-            <small>个人福利清单</small>
-          </span>
-        </a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Playbox 首页">
+        <span class="brand-mark">PB</span>
+        <span>Playbox</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#work">能力</a>
+        <a href="#lab">实验室</a>
+        <a href="#contact">联系</a>
+        <a href="./fulishe/">福利社</a>
+      </nav>
+    </header>
 
-        <nav class="side-nav" aria-label="分类">
-          <button class="nav-item is-active" type="button" data-category="全部">全部福利</button>
-          <button class="nav-item" type="button" data-category="免费资源">免费资源</button>
-          <button class="nav-item" type="button" data-category="邀请奖励">邀请奖励</button>
-          <button class="nav-item" type="button" data-category="云服务">云服务</button>
-          <button class="nav-item" type="button" data-category="软件工具">软件工具</button>
-          <button class="nav-item" type="button" data-category="优惠券">优惠券</button>
-        </nav>
-
-        <div class="side-metrics">
-          <div>
-            <span id="metricCount">0</span>
-            <small>条福利</small>
-          </div>
-          <div>
-            <span id="metricSaved">0</span>
-            <small>已收藏</small>
+    <main id="top">
+      <section class="hero" aria-label="Playbox AI 技术开发">
+        <div class="hero-copy">
+          <p class="eyebrow">AI TECH DEV</p>
+          <h1>Playbox</h1>
+          <p class="hero-line">AI 应用、自动化工具、内部系统和小程序前置原型。</p>
+          <p class="hero-note">
+            先做一个能用、能演示、能验证业务的版本。后续再补登录、后台、数据统计、
+            微信小程序或正式部署。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">聊一个需求</a>
+            <button class="button secondary" type="button" id="robotWakeBtn">唤醒机器人</button>
           </div>
         </div>
-      </aside>
 
-      <main class="main" id="top">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">WELFARE BOARD</p>
-            <h1>福利社</h1>
+        <section class="robot-stage" aria-label="互动像素机器人">
+          <div class="stage-toolbar">
+            <span></span>
+            <span></span>
+            <span></span>
+            <strong>playbox.bot</strong>
           </div>
-          <div class="top-actions">
-            <button class="icon-button" type="button" id="exportBtn" title="导出数据" aria-label="导出数据">
-              <span aria-hidden="true">⇩</span>
-            </button>
-            <button class="primary-button" type="button" id="openAdminBtn">发布福利</button>
-          </div>
-        </header>
-
-        <section class="summary-band" aria-label="概览">
-          <div class="summary-copy">
-            <strong>把你领过、验证过、值得分享的福利整理成卡片。</strong>
-            <span>复制链接、查看步骤、收藏备用，后续可直接迁移到微信小程序。</span>
-          </div>
-          <div class="summary-stat">
-            <span id="activeCount">0</span>
-            <small>当前可领</small>
-          </div>
-        </section>
-
-        <section class="tool-strip" aria-label="筛选工具">
-          <label class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" placeholder="搜索福利、平台、标签" autocomplete="off" />
-          </label>
-          <div class="segmented" role="tablist" aria-label="状态筛选">
-            <button class="is-active" type="button" data-status="全部">全部</button>
-            <button type="button" data-status="可领取">可领取</button>
-            <button type="button" data-status="限时">限时</button>
-            <button type="button" data-status="已过期">已过期</button>
-          </div>
-        </section>
-
-        <section class="feed" id="benefitGrid" aria-live="polite"></section>
-      </main>
-    </div>
-
-    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-    <aside class="drawer" id="detailDrawer" aria-label="福利详情" aria-hidden="true">
-      <button class="icon-button close-button" type="button" id="closeDrawerBtn" title="关闭" aria-label="关闭">
-        <span aria-hidden="true">×</span>
-      </button>
-      <div id="detailContent"></div>
-    </aside>
-
-    <dialog class="admin-dialog" id="adminDialog">
-      <form method="dialog" class="admin-panel" id="adminForm">
-        <header>
-          <div>
-            <p class="eyebrow">LOCAL DRAFT</p>
-            <h2>发布福利</h2>
-          </div>
-          <button class="icon-button" type="button" id="closeAdminBtn" title="关闭" aria-label="关闭">
-            <span aria-hidden="true">×</span>
+          <button class="pixel-robot" id="pixelRobot" type="button" aria-label="点击像素机器人">
+            <span class="antenna"></span>
+            <span class="robot-head">
+              <span class="eye eye-left"></span>
+              <span class="eye eye-right"></span>
+              <span class="mouth"></span>
+            </span>
+            <span class="robot-body">
+              <span class="core"></span>
+              <span class="meter"><i></i><i></i><i></i></span>
+            </span>
+            <span class="arm arm-left"></span>
+            <span class="arm arm-right"></span>
+            <span class="leg leg-left"></span>
+            <span class="leg leg-right"></span>
           </button>
-        </header>
+          <div class="terminal">
+            <p><span>&gt;</span> <strong id="botStatus">ready</strong></p>
+            <p id="botLine">点击机器人，切换开发模式。</p>
+          </div>
+        </section>
+      </section>
 
-        <div class="form-grid">
-          <label>
-            福利名称
-            <input name="title" required placeholder="例如：DigitalPlat 免费域名" />
-          </label>
-          <label>
-            分类
-            <select name="category" required>
-              <option>免费资源</option>
-              <option>邀请奖励</option>
-              <option>云服务</option>
-              <option>软件工具</option>
-              <option>优惠券</option>
-            </select>
-          </label>
-          <label>
-            一句话说明
-            <input name="summary" required placeholder="注册后可获得免费域名名额" />
-          </label>
-          <label>
-            价值标签
-            <input name="value" placeholder="免费域名 / 100 元券 / 会员体验" />
-          </label>
-          <label>
-            领取链接
-            <input name="link" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            邀请码
-            <input name="code" placeholder="可选" />
-          </label>
-          <label>
-            截止时间
-            <input name="deadline" placeholder="长期有效 / 2026-06-30" />
-          </label>
-          <label>
-            状态
-            <select name="status">
-              <option>可领取</option>
-              <option>限时</option>
-              <option>已过期</option>
-            </select>
-          </label>
-          <label class="full">
-            领取步骤
-            <textarea name="steps" rows="4" placeholder="每行一条，例如：打开链接&#10;注册账号&#10;领取奖励"></textarea>
-          </label>
+      <section class="work-strip" id="work" aria-label="服务能力">
+        <article data-bot="把想法拆成可上线的 AI 产品流程。">
+          <span>01</span>
+          <h2>AI 应用</h2>
+          <p>对话助手、知识库检索、Agent 工具调用、多模型接入。</p>
+        </article>
+        <article data-bot="把重复工作变成稳定的自动化脚本和接口。">
+          <span>02</span>
+          <h2>自动化</h2>
+          <p>表格、邮件、网页、接口、内容生成和流程编排。</p>
+        </article>
+        <article data-bot="先做小版本，快速验证用户和业务路径。">
+          <span>03</span>
+          <h2>产品原型</h2>
+          <p>官网、活动页、资料库、管理后台、小程序前置版本。</p>
+        </article>
+        <article data-bot="把数据结构提前整理好，后面扩展更轻。">
+          <span>04</span>
+          <h2>数据接口</h2>
+          <p>API、搜索、权限、日志、统计和数据库方案。</p>
+        </article>
+      </section>
+
+      <section class="lab-section" id="lab">
+        <div>
+          <p class="eyebrow">PLAYBOX LAB</p>
+          <h2>先像积木一样拼起来。</h2>
         </div>
+        <div class="lab-grid" aria-label="开发流程">
+          <div>
+            <strong>input</strong>
+            <p>需求、截图、表格、已有系统、想法草稿</p>
+          </div>
+          <div>
+            <strong>build</strong>
+            <p>页面、接口、AI 工作流、自动化节点</p>
+          </div>
+          <div>
+            <strong>ship</strong>
+            <p>临时官网、演示链接、后台入口、部署文档</p>
+          </div>
+        </div>
+      </section>
 
-        <footer>
-          <button class="ghost-button" type="button" id="clearLocalBtn">清空本地新增</button>
-          <button class="primary-button" type="submit">保存</button>
-        </footer>
-      </form>
-    </dialog>
+      <section class="contact-band" id="contact">
+        <div>
+          <p class="eyebrow">DOMAIN</p>
+          <h2>www.playbox.dpdns.org</h2>
+          <p>临时官网域名先用这个。福利社后续可以单独拆到子域名。</p>
+        </div>
+        <button class="button primary" type="button" id="copyDomainBtn">复制域名</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Playbox AI Tech Dev</span>
+      <a href="https://www.playbox.dpdns.org">www.playbox.dpdns.org</a>
+    </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <script src="./data/benefits.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

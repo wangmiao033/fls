@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>福利社</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="站点导航">
+        <a class="brand" href="#top" aria-label="福利社首页">
+          <span class="brand-mark">福</span>
+          <span>
+            <strong>福利社</strong>
+            <small>个人福利清单</small>
+          </span>
+        </a>
+
+        <nav class="side-nav" aria-label="分类">
+          <button class="nav-item is-active" type="button" data-category="全部">全部福利</button>
+          <button class="nav-item" type="button" data-category="免费资源">免费资源</button>
+          <button class="nav-item" type="button" data-category="邀请奖励">邀请奖励</button>
+          <button class="nav-item" type="button" data-category="云服务">云服务</button>
+          <button class="nav-item" type="button" data-category="软件工具">软件工具</button>
+          <button class="nav-item" type="button" data-category="优惠券">优惠券</button>
+        </nav>
+
+        <div class="side-metrics">
+          <div>
+            <span id="metricCount">0</span>
+            <small>条福利</small>
+          </div>
+          <div>
+            <span id="metricSaved">0</span>
+            <small>已收藏</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="top">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WELFARE BOARD</p>
+            <h1>福利社</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" id="exportBtn" title="导出数据" aria-label="导出数据">
+              <span aria-hidden="true">⇩</span>
+            </button>
+            <button class="primary-button" type="button" id="openAdminBtn">发布福利</button>
+          </div>
+        </header>
+
+        <section class="summary-band" aria-label="概览">
+          <div class="summary-copy">
+            <strong>把你领过、验证过、值得分享的福利整理成卡片。</strong>
+            <span>复制链接、查看步骤、收藏备用，后续可直接迁移到微信小程序。</span>
+          </div>
+          <div class="summary-stat">
+            <span id="activeCount">0</span>
+            <small>当前可领</small>
+          </div>
+        </section>
+
+        <section class="tool-strip" aria-label="筛选工具">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索福利、平台、标签" autocomplete="off" />
+          </label>
+          <div class="segmented" role="tablist" aria-label="状态筛选">
+            <button class="is-active" type="button" data-status="全部">全部</button>
+            <button type="button" data-status="可领取">可领取</button>
+            <button type="button" data-status="限时">限时</button>
+            <button type="button" data-status="已过期">已过期</button>
+          </div>
+        </section>
+
+        <section class="feed" id="benefitGrid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="detailDrawer" aria-label="福利详情" aria-hidden="true">
+      <button class="icon-button close-button" type="button" id="closeDrawerBtn" title="关闭" aria-label="关闭">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div id="detailContent"></div>
+    </aside>
+
+    <dialog class="admin-dialog" id="adminDialog">
+      <form method="dialog" class="admin-panel" id="adminForm">
+        <header>
+          <div>
+            <p class="eyebrow">LOCAL DRAFT</p>
+            <h2>发布福利</h2>
+          </div>
+          <button class="icon-button" type="button" id="closeAdminBtn" title="关闭" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div class="form-grid">
+          <label>
+            福利名称
+            <input name="title" required placeholder="例如：DigitalPlat 免费域名" />
+          </label>
+          <label>
+            分类
+            <select name="category" required>
+              <option>免费资源</option>
+              <option>邀请奖励</option>
+              <option>云服务</option>
+              <option>软件工具</option>
+              <option>优惠券</option>
+            </select>
+          </label>
+          <label>
+            一句话说明
+            <input name="summary" required placeholder="注册后可获得免费域名名额" />
+          </label>
+          <label>
+            价值标签
+            <input name="value" placeholder="免费域名 / 100 元券 / 会员体验" />
+          </label>
+          <label>
+            领取链接
+            <input name="link" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            邀请码
+            <input name="code" placeholder="可选" />
+          </label>
+          <label>
+            截止时间
+            <input name="deadline" placeholder="长期有效 / 2026-06-30" />
+          </label>
+          <label>
+            状态
+            <select name="status">
+              <option>可领取</option>
+              <option>限时</option>
+              <option>已过期</option>
+            </select>
+          </label>
+          <label class="full">
+            领取步骤
+            <textarea name="steps" rows="4" placeholder="每行一条，例如：打开链接&#10;注册账号&#10;领取奖励"></textarea>
+          </label>
+        </div>
+
+        <footer>
+          <button class="ghost-button" type="button" id="clearLocalBtn">清空本地新增</button>
+          <button class="primary-button" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data/benefits.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
